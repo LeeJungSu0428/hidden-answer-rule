@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/vendor/
+scripts/.example-exam.html
+# 공개 저장소에서 뺀 것: 실측 결과(수능 등 외부 시험지 포함)·연구 메모·지운 기능 보관
+results/
+research_notes/
+archive/
+__pycache__/
