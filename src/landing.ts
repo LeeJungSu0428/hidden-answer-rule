@@ -78,17 +78,13 @@ async function buildDemoFrames(): Promise<DemoFrames> {
       // 휴대폰 폭(약 0.63px/pt)에서도 꼬리표·범례(약 28px)가 여백 안에 들어가는 값.
       const pad = Math.round(20 * DEMO_SCALE);
       const padY = Math.round(48 * DEMO_SCALE);
-      const cx = Math.max(0, x0 - pad);
-      const cy = Math.max(0, y0 - padY);
-      const cw = Math.min(W, x1 + pad) - cx;
-      const ch = Math.min(H, y1 + padY) - cy;
 
-      // 차이 영역: 두 프레임이 다른 픽셀(= 화면 캡처에만 남는 규칙 글자)
-      const boxes: Box[] = [];
+      // 차이 영역: 두 프레임이 다른 픽셀(= 화면 캡처에만 남는 규칙 글자). 규칙은 보기 위 칸이나 마지막 보기 아래 빈칸에 있다.
+      const abs: { x0: number; y0: number; x1: number; y1: number }[] = [];
       for (const q of qs) {
         const band = (q.bottom - q.top) * DEMO_SCALE;
         const top = Math.max(0, Math.floor(q.top * DEMO_SCALE - band));
-        const bottom = Math.min(H, Math.ceil(q.bottom * DEMO_SCALE + band));
+        const bottom = Math.min(H, Math.ceil(Math.max(q.bottom + (q.bottom - q.top), q.belowBottom) * DEMO_SCALE));
         let bx0 = W,
           by0 = H,
           bx1 = -1,
@@ -104,9 +100,19 @@ async function buildDemoFrames(): Promise<DemoFrames> {
             }
           }
         if (bx1 < 0) continue;
-        const m = 4 * DEMO_SCALE;
-        boxes.push({ x: (bx0 - m - cx) / cw, y: (by0 - m - cy) / ch, w: (bx1 - bx0 + 2 * m) / cw, h: (by1 - by0 + 2 * m) / ch });
+        abs.push({ x0: bx0, y0: by0, x1: bx1, y1: by1 });
+        // 잘라 낼 영역이 규칙 글자까지 품게 넓힌다
+        x0 = Math.min(x0, bx0);
+        x1 = Math.max(x1, bx1);
+        y0 = Math.min(y0, by0);
+        y1 = Math.max(y1, by1);
       }
+      const cx = Math.max(0, x0 - pad);
+      const cy = Math.max(0, y0 - padY);
+      const cw = Math.min(W, x1 + pad) - cx;
+      const ch = Math.min(H, y1 + padY) - cy;
+      const m = 4 * DEMO_SCALE;
+      const boxes: Box[] = abs.map((b) => ({ x: (b.x0 - m - cx) / cw, y: (b.y0 - m - cy) / ch, w: (b.x1 - b.x0 + 2 * m) / cw, h: (b.y1 - b.y0 + 2 * m) / ch }));
 
       const crop = (c: HTMLCanvasElement) => {
         const out = canvasOf(cw, ch);

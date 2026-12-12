@@ -1,6 +1,6 @@
-// 객관식 문항 찾기(PDF 글자층). 보기 ①(U+2460)이 있는 곳을 한 문항의 보기 시작으로 보고, 그 바로 위 칸을 규칙 줄 자리로 잡는다.
+// 객관식 문항 찾기(PDF 글자층). 보기 ①(U+2460)이 있는 곳을 한 문항의 보기 시작으로 보고, 그 바로 위 칸과 마지막 보기 아래 빈칸을 규칙 자리 후보로 잡는다.
 // 문항 번호는 같은 단(column)에서 ① 위쪽 가장 가까운 '숫자.'(예: "12.")로 읽는다. 하나라도 못 읽으면 전부 읽는 순서대로 번호를 매긴다.
-// 위치는 텍스트 층 기준이라 그림(벡터)은 모른다: 규칙 줄은 보기 바로 위에 붙여 그림과 겹칠 일을 줄인다.
+// 위치는 텍스트 층 기준이라 그림(벡터)은 모른다: 규칙은 보기에 붙여 쓰고, 아래 빈칸은 trap.ts가 실제 그림 픽셀로 비었는지 다시 확인한다.
 // 수식이 그림 글꼴(PUA)이어도 ①~⑤가 진짜 글자면 찾는다(2026 수능 수학 PDF 확인). 보기 기호까지 그림이면 못 찾는다.
 
 import type { PdfDoc } from './pdf';
@@ -17,6 +17,11 @@ export interface Question {
   bottom: number;
   /** 규칙 글자 크기(pt) */
   size: number;
+  /** 보기 글자 높이(pt). 규칙 글자를 보기만큼 크게 쓸 때의 기준 */
+  lineH: number;
+  /** 마지막 보기 줄 아래 빈칸(쪽 좌표). 보기 위 칸이 좁아 규칙이 작아질 때 여기에 크게 쓴다. 빈칸이 없으면 top=bottom */
+  belowTop: number;
+  belowBottom: number;
   /** PDF 사용자 좌표(왼쪽 아래 원점)의 규칙 글자 기준선 시작점 */
   pdfX: number;
   pdfY: number;
@@ -72,7 +77,8 @@ export async function detectQuestions(doc: PdfDoc): Promise<QuestionScan> {
       const inCol = items.filter((o) => colOf(o.x) === col);
       // 단의 글자 오른쪽 끝(왼쪽 단에서 가운데를 넘는 머리글 등은 뺀다)
       const colRight = twoCol && col === 0 ? W / 2 : W;
-      const ends = inCol.map((o) => o.x + o.w).filter((r) => r <= colRight);
+      // 이 문항 근처 줄만 본다(쪽 아래 저작권 문구처럼 단보다 넓은 줄 때문에 규칙 줄이 여백까지 넓어지지 않게)
+      const ends = inCol.filter((o) => Math.abs(o.y - y1) < 30 * h).map((o) => o.x + o.w).filter((r) => r <= colRight);
       const right = ends.length ? Math.max(...ends) : colRight - 20;
       // 바로 위 글자 줄들(보기 줄 제외): 그 아래 끝과 왼쪽 끝
       const above = inCol.filter((o) => o.y < y1 - 0.9 * h);
@@ -93,7 +99,17 @@ export async function detectQuestions(doc: PdfDoc): Promise<QuestionScan> {
         const between = firsts.some((o) => o !== it && colOf(o.x) === col && o.y > n.y && o.y < y1 - 0.5 * h);
         if (!between) num = Number(NUM.exec(n.s)![1]);
       }
-      found.push({ page: pn, no: 0, num, col, x: x0, maxW: Math.max(h * 4, right - x0), top, bottom, size, pdfX, pdfY, anchorX, anchorY });
+      // 보기 묶음의 마지막 줄: ① 줄부터 줄 간격이 보통(1.9h 이하)인 줄을 이어 따라간다(다음 문항 번호 앞까지).
+      const nextNumY = Math.min(Infinity, ...inCol.filter((o) => o.y > y1 + 0.5 * h && NUM.test(o.s)).map((o) => o.y));
+      const lineYs = [...new Set(inCol.filter((o) => o.y >= y1 - 0.2 * h && o.y < nextNumY - 0.5 * h).map((o) => Math.round(o.y)))].sort((a, b) => a - b);
+      let lastY = y1;
+      for (const ly of lineYs) if (ly > lastY && ly - lastY <= 1.9 * h) lastY = ly;
+      // 그 아래 빈칸: 규칙 줄 폭(x0~right)과 겹치는 다음 글자(다음 문항·쪽 번호·저작권 줄 등) 위까지
+      const xr = Math.max(x0 + h * 4, right);
+      const below = items.filter((o) => o.y > lastY + 0.5 * h && o.x < xr && o.x + o.w > x0).map((o) => o.y - 0.9 * o.h);
+      const belowTop = lastY + 0.45 * h;
+      const belowBottom = Math.max(belowTop, Math.min(vp.height * 0.95, ...below) - 0.2 * h);
+      found.push({ page: pn, no: 0, num, col, x: x0, maxW: Math.max(h * 4, right - x0), top, bottom, size, lineH: h, belowTop, belowBottom, pdfX, pdfY, anchorX, anchorY });
     }
   }
   found.sort((a, b) => a.page - b.page || a.col - b.col || a.bottom - b.bottom);

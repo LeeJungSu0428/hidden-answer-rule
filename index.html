@@ -85,7 +85,7 @@
                 <div>
                   <span class="feature-no">01</span>
                   <h3 class="feature-title">시험 화면</h3>
-                  <p class="feature-desc">PDF 시험지를 그대로 띄우고, 무작위로 고른 객관식 문항의 보기 바로 위에 규칙을 한 줄 숨깁니다. 규칙 글자는 초록과 자홍 두 색으로 아주 빠르게 번갈아 보여 줘서, 눈에는 회색 바탕으로만 보입니다.</p>
+                  <p class="feature-desc">PDF 시험지를 그대로 띄우고, 무작위로 고른 객관식 문항의 보기 옆 빈칸에 규칙 한 문장을 숨깁니다. 규칙 글자는 초록과 자홍 두 색으로 아주 빠르게 번갈아 보여 줘서, 눈에는 회색 바탕으로만 보입니다.</p>
                   <ul class="checks">
                     <li><svg class="ic"><use href="#i-check" /></svg>객관식 문항(보기 ①~⑤)을 자동으로 찾기</li>
                     <li><svg class="ic"><use href="#i-check" /></svg>규칙 넣을 문항 수와 몇 칸 밀지 정하고 기록 파일로 저장</li>
@@ -523,7 +523,7 @@
         </div>
         <div class="mode-switch segmented" role="group" aria-label="표시 모드">
           <button id="mode-normal" class="seg" data-mode="normal" aria-pressed="true">일반</button>
-          <button id="mode-trap" class="seg prot" data-mode="trap" aria-pressed="false" title="보기 바로 위에 '정답 번호를 밀어 적으라'는 답안 표기 규칙을 화면 캡처에만 찍히게 넣음(AI 사용 탐지용)"><i class="status-dot" aria-hidden="true"></i>답안 규칙</button>
+          <button id="mode-trap" class="seg prot" data-mode="trap" aria-pressed="false" title="보기 옆 빈칸에 '정답 번호를 밀어 적으라'는 답안 표기 규칙을 화면 캡처에만 찍히게 넣음(AI 사용 탐지용)"><i class="status-dot" aria-hidden="true"></i>답안 규칙</button>
         </div>
         <div class="bar-right">
           <span id="hz-readout" class="hz-readout" title="측정한 모니터 속도(1초에 화면을 바꾸는 횟수)" hidden></span>
@@ -571,7 +571,7 @@
           <details class="disclosure pop-notes">
             <summary><svg class="ic"><use href="#i-chevron-right" /></svg>자세히</summary>
             <div class="disclosure-body">
-              <p>고른 문항마다 보기 바로 위에 규칙을 한 줄 넣습니다. 초록·자홍 두 색 화면을 아주 빠르게 번갈아 보여 줘서 사람 눈에는 회색 바탕만 보이고, <b>화면 캡처에만</b> 글자가 찍힙니다. 휴대폰 카메라로 찍으면 두 색이 섞여 대개 안 찍힙니다.</p>
+              <p>고른 문항마다 보기 위나 아래 빈칸에 규칙 한 문장을 보기 글자 크기로 넣습니다. 초록·자홍 두 색 화면을 아주 빠르게 번갈아 보여 줘서 사람 눈에는 회색 바탕만 보이고, <b>화면 캡처에만</b> 글자가 찍힙니다. 휴대폰 카메라로 찍으면 두 색이 섞여 대개 안 찍힙니다.</p>
               <p>기록 파일에는 규칙을 넣은 문항 번호와 몇 칸 밀었는지가 남습니다. 시험 뒤에는 그 문항들의 답만 보면 됩니다.</p>
               <p><kbd>Esc</kbd> 키나 ‘일반’ 버튼으로 언제든 바로 일반 모드로 돌아갑니다.</p>
             </div>
