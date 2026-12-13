@@ -143,7 +143,7 @@ function heroDemo(frames: DemoFrames) {
   // 범례는 캡처 쪽 아래 여백에 둔다(시험지 글자를 가리지 않게).
   const legend = document.createElement('span');
   legend.className = 'diff-legend';
-  legend.innerHTML = '<i></i>화면 캡처에만 남는 규칙';
+  legend.innerHTML = '<i></i>화면 캡처에 남는 규칙';
   if (overlay.length) overlay.push(legend);
   const cmp = new Compare({
     before: frames.toned,

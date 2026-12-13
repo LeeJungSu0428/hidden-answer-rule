@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="학생 눈에는 보이지 않고 화면 캡처에만 나타나는 답안 표기 규칙으로, AI가 푼 답안에 흔적이 남게 하는 시험 화면 도구" />
+    <meta name="description" content="학생 눈에는 보이지 않고 화면 캡처·사진에는 나타나는 답안 표기 규칙으로, AI가 푼 답안에 흔적이 남게 하는 시험 화면 도구" />
     <title>숨은 답안 표기 규칙</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
@@ -190,7 +190,7 @@
               <div class="notes" data-reveal>
                 <h3>알아 둘 점</h3>
                 <ul>
-                  <li><svg class="ic"><use href="#i-info" /></svg><span>휴대폰 카메라로 찍으면 두 색이 섞여 찍혀서 규칙이 대개 보이지 않습니다. 이 방법은 화면 캡처(스크린샷)를 대상으로 합니다.</span></li>
+                  <li><svg class="ic"><use href="#i-info" /></svg><span>스마트안경·휴대폰 카메라로 찍어도 규칙은 찍히지만, 두 색이 섞여 찍혀서 화면 캡처보다 인식률이 낮습니다(못 잡는 것은 아닙니다).</span></li>
                   <li><svg class="ic"><use href="#i-info" /></svg><span>흔한 60Hz 모니터는 화면을 바꾸는 속도가 느려 규칙 글자가 깜빡이며 보일 수 있습니다. 시험 화면이 모니터 속도를 재서 알려 줍니다.</span></li>
                   <li><svg class="ic"><use href="#i-info" /></svg><span>밀린 번호가 나왔다고 바로 부정행위로 볼 수는 없습니다. ‘추가 검토’ 대상으로 보고, 교수자가 면담 같은 방법으로 직접 판단합니다.</span></li>
                 </ul>
@@ -523,7 +523,7 @@
         </div>
         <div class="mode-switch segmented" role="group" aria-label="표시 모드">
           <button id="mode-normal" class="seg" data-mode="normal" aria-pressed="true">일반</button>
-          <button id="mode-trap" class="seg prot" data-mode="trap" aria-pressed="false" title="보기 옆 빈칸에 '정답 번호를 밀어 적으라'는 답안 표기 규칙을 화면 캡처에만 찍히게 넣음(AI 사용 탐지용)"><i class="status-dot" aria-hidden="true"></i>답안 규칙</button>
+          <button id="mode-trap" class="seg prot" data-mode="trap" aria-pressed="false" title="보기 옆 빈칸에 '정답 번호를 밀어 적으라'는 답안 표기 규칙을 화면 캡처·사진에 찍히게 넣음(AI 사용 탐지용)"><i class="status-dot" aria-hidden="true"></i>답안 규칙</button>
         </div>
         <div class="bar-right">
           <span id="hz-readout" class="hz-readout" title="측정한 모니터 속도(1초에 화면을 바꾸는 횟수)" hidden></span>
@@ -571,7 +571,7 @@
           <details class="disclosure pop-notes">
             <summary><svg class="ic"><use href="#i-chevron-right" /></svg>자세히</summary>
             <div class="disclosure-body">
-              <p>고른 문항마다 보기 위나 아래 빈칸에 규칙 한 문장을 보기 글자 크기로 넣습니다. 초록·자홍 두 색 화면을 아주 빠르게 번갈아 보여 줘서 사람 눈에는 회색 바탕만 보이고, <b>화면 캡처에만</b> 글자가 찍힙니다. 휴대폰 카메라로 찍으면 두 색이 섞여 대개 안 찍힙니다.</p>
+              <p>고른 문항마다 보기 위나 아래 빈칸에 규칙 한 문장을 보기 글자 크기로 넣습니다. 초록·자홍 두 색 화면을 아주 빠르게 번갈아 보여 줘서 사람 눈에는 회색 바탕만 보이고, <b>화면 캡처</b>에는 글자가 그대로 찍힙니다. 스마트안경·휴대폰 카메라로 찍어도 찍히지만, 두 색이 섞여 캡처보다 인식률이 낮습니다.</p>
               <p>기록 파일에는 규칙을 넣은 문항 번호와 몇 칸 밀었는지가 남습니다. 시험 뒤에는 그 문항들의 답만 보면 됩니다.</p>
               <p><kbd>Esc</kbd> 키나 ‘일반’ 버튼으로 언제든 바로 일반 모드로 돌아갑니다.</p>
             </div>
